@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 896" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ahBlue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2f6fbf"/>
+    </marker>
+    <marker id="ahRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#cf4b48"/>
+    </marker>
+    <marker id="ahGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#2f9e54"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="896" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="600" y="44" text-anchor="middle" font-size="26" font-weight="bold" fill="#222">Cybersec Lab — Network Map &amp; EternalBlue Kill-Chain</text>
+  <text x="600" y="70" text-anchor="middle" font-size="14" fill="#666">Concept reference: networks, dual-homed jump box, isolation &amp; tunnel direction — not a command cheat-sheet.</text>
+
+  <!-- Zones -->
+  <rect x="24" y="92" width="372" height="520" rx="12" fill="#eaf3fc" stroke="#3b78c2" stroke-width="1.5"/>
+  <text x="210" y="118" text-anchor="middle" font-size="16" font-weight="bold" fill="#3b78c2">ATTACKER NET</text>
+  <text x="210" y="138" text-anchor="middle" font-size="12" fill="#555">192.168.56.0/24 · host-reachable</text>
+
+  <rect x="804" y="92" width="372" height="520" rx="12" fill="#fdeeee" stroke="#cf4b48" stroke-width="1.5"/>
+  <text x="990" y="118" text-anchor="middle" font-size="16" font-weight="bold" fill="#cf4b48">DEFENDER NET</text>
+  <text x="990" y="138" text-anchor="middle" font-size="11" fill="#555">192.168.57.0/24 · ISOLATED — no host route, no internet</text>
+
+  <!-- Isolation boundary -->
+  <line x1="600" y1="158" x2="600" y2="600" stroke="#cf4b48" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.7"/>
+  <text x="600" y="152" text-anchor="middle" font-size="11" fill="#cf4b48" font-style="italic">isolation boundary</text>
+
+  <!-- Attacker machines -->
+  <rect x="48" y="156" width="324" height="58" rx="8" fill="#ffffff" stroke="#888"/>
+  <text x="62" y="182" font-size="14" font-weight="bold" fill="#333">YOUR HOST</text>
+  <text x="62" y="201" font-size="12" fill="#666">reaches the attacker net only</text>
+
+  <rect x="48" y="232" width="324" height="80" rx="8" fill="#ffffff" stroke="#3b78c2" stroke-width="1.5"/>
+  <text x="62" y="258" font-size="14" font-weight="bold" fill="#1f4e8a">kali · attacker</text>
+  <text x="62" y="277" font-size="12" fill="#444">192.168.56.10</text>
+  <text x="62" y="295" font-size="11" fill="#666">Metasploit · sshuttle origin</text>
+
+  <rect x="48" y="330" width="324" height="58" rx="8" fill="#ffffff" stroke="#3b78c2" stroke-width="1.5"/>
+  <text x="62" y="356" font-size="14" font-weight="bold" fill="#1f4e8a">parrot · attacker</text>
+  <text x="62" y="375" font-size="12" fill="#444">192.168.56.11</text>
+
+  <!-- Jump box (straddles the boundary) -->
+  <rect x="470" y="300" width="260" height="158" rx="10" fill="#fff6da" stroke="#d9a400" stroke-width="2"/>
+  <text x="600" y="328" text-anchor="middle" font-size="15" font-weight="bold" fill="#8a6d00">JUMP BOX · pivot</text>
+  <text x="600" y="347" text-anchor="middle" font-size="11" fill="#6b5600">dual-homed — the only crossing</text>
+  <rect x="485" y="372" width="100" height="48" rx="6" fill="#eaf3fc" stroke="#3b78c2"/>
+  <text x="535" y="394" text-anchor="middle" font-size="13" font-weight="bold" fill="#2f6fbf">.56.5</text>
+  <text x="535" y="411" text-anchor="middle" font-size="10" fill="#555">attacker foot</text>
+  <rect x="615" y="372" width="100" height="48" rx="6" fill="#fdeeee" stroke="#cf4b48"/>
+  <text x="665" y="394" text-anchor="middle" font-size="13" font-weight="bold" fill="#cf4b48">.57.5</text>
+  <text x="665" y="411" text-anchor="middle" font-size="10" fill="#555">defender foot</text>
+  <text x="600" y="446" text-anchor="middle" font-size="10" fill="#6b5600" font-style="italic">it won't route for you — you tunnel through it</text>
+
+  <!-- Defender machines -->
+  <rect x="828" y="170" width="324" height="80" rx="8" fill="#ffffff" stroke="#cf4b48" stroke-width="1.5"/>
+  <text x="842" y="196" font-size="14" font-weight="bold" fill="#a8302d">win-eternalblue · TARGET</text>
+  <text x="842" y="215" font-size="12" fill="#444">192.168.57.30</text>
+  <text x="842" y="233" font-size="11" fill="#666">MS17-010 · SMBv1 · foothold + pivot point</text>
+
+  <rect x="828" y="286" width="324" height="80" rx="8" fill="#ffffff" stroke="#cf4b48" stroke-width="1.5"/>
+  <text x="842" y="312" font-size="14" font-weight="bold" fill="#a8302d">metasploitable3 · TARGET</text>
+  <text x="842" y="331" font-size="12" fill="#444">192.168.57.21</text>
+  <text x="842" y="349" font-size="11" fill="#666">reached via the popped Windows host</text>
+
+  <rect x="828" y="402" width="324" height="58" rx="8" fill="#f2f2f2" stroke="#bbb"/>
+  <text x="842" y="428" font-size="14" font-weight="bold" fill="#888">metasploitable2 · TARGET (off)</text>
+  <text x="842" y="447" font-size="12" fill="#999">192.168.57.20 · not auto-up</text>
+
+  <!-- Kill-chain arrows -->
+  <!-- (1) sshuttle route out: kali -> jump box -->
+  <line x1="372" y1="262" x2="468" y2="356" stroke="#2f6fbf" stroke-width="3" marker-end="url(#ahBlue)"/>
+  <circle cx="408" cy="300" r="13" fill="#2f6fbf"/>
+  <text x="408" y="305" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">1</text>
+
+  <!-- (3) exploit out: jump box -> win-eternalblue -->
+  <line x1="716" y1="392" x2="826" y2="222" stroke="#2f6fbf" stroke-width="3" marker-end="url(#ahBlue)"/>
+  <circle cx="784" cy="290" r="13" fill="#2f6fbf"/>
+  <text x="784" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">3</text>
+
+  <!-- (2a) callback: win-eternalblue -> jump box .57.5 -->
+  <line x1="826" y1="242" x2="722" y2="420" stroke="#cf4b48" stroke-width="3" stroke-dasharray="2 0" marker-end="url(#ahRed)"/>
+  <circle cx="790" cy="338" r="13" fill="#cf4b48"/>
+  <text x="790" y="343" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">2</text>
+
+  <!-- (2b) relay: jump box -> kali -->
+  <line x1="466" y1="420" x2="372" y2="300" stroke="#cf4b48" stroke-width="3" marker-end="url(#ahRed)"/>
+  <text x="402" y="372" text-anchor="middle" font-size="10" fill="#cf4b48" font-style="italic">-R relay</text>
+
+  <!-- (4) pivot inside defender net -->
+  <line x1="990" y1="250" x2="990" y2="284" stroke="#2f9e54" stroke-width="3" marker-end="url(#ahGreen)"/>
+  <circle cx="1016" cy="268" r="13" fill="#2f9e54"/>
+  <text x="1016" y="273" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">4</text>
+
+  <!-- Legend -->
+  <rect x="24" y="632" width="1152" height="232" rx="12" fill="#fafafa" stroke="#ccc"/>
+  <text x="44" y="660" font-size="14" font-weight="bold" fill="#333">KEY — kill-chain steps &amp; concepts  (procedure &amp; commands live in docs/04 and docs/05)</text>
+
+  <!-- Steps column -->
+  <circle cx="56" cy="688" r="11" fill="#2f6fbf"/><text x="56" y="692" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">1</text>
+  <text x="78" y="685" font-size="12" fill="#333" font-weight="bold">Route OUT</text>
+  <text x="78" y="701" font-size="12" fill="#444">sshuttle from kali tunnels into 57.0/24 via the jump box. One-way —</text>
+  <text x="78" y="716" font-size="12" fill="#444">carries the exploit out, nothing comes back on it.</text>
+
+  <circle cx="56" cy="740" r="11" fill="#cf4b48"/><text x="56" y="744" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">2</text>
+  <text x="78" y="737" font-size="12" fill="#333" font-weight="bold">Callback BACK</text>
+  <text x="78" y="753" font-size="12" fill="#444">a reverse payload can't ride sshuttle home (net is isolated). It needs</text>
+  <text x="78" y="768" font-size="12" fill="#444">an -R relay on the jump box — or flip to a bind payload instead.</text>
+
+  <circle cx="56" cy="792" r="11" fill="#2f6fbf"/><text x="56" y="796" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">3</text>
+  <text x="78" y="789" font-size="12" fill="#333" font-weight="bold">Exploit</text>
+  <text x="78" y="805" font-size="12" fill="#444">EternalBlue (MS17-010 over SMB) → SYSTEM on win-eternalblue (.57.30).</text>
+
+  <circle cx="56" cy="828" r="11" fill="#2f9e54"/><text x="56" y="832" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">4</text>
+  <text x="78" y="825" font-size="12" fill="#333" font-weight="bold">Pivot deeper</text>
+  <text x="78" y="841" font-size="12" fill="#444">from the popped host, reach .57.21 through the session (portfwd / autoroute) — not the jump box.</text>
+
+  <!-- Concepts column -->
+  <text x="620" y="685" font-size="12" font-weight="bold" fill="#333">CONCEPTS TO REMEMBER</text>
+  <text x="620" y="706" font-size="12" fill="#444">• The dual-homed jump box (.56.5 / .57.5) is the only path between the two nets.</text>
+  <text x="620" y="727" font-size="12" fill="#444">• The defender net is isolated — no host route, no internet. Your host can't see it.</text>
+  <text x="620" y="748" font-size="12" fill="#444">• Outbound ≠ inbound: getting traffic IN (exploit) is a different problem from</text>
+  <text x="638" y="763" font-size="12" fill="#444">getting a shell OUT (callback). Always reason about direction first.</text>
+  <text x="620" y="784" font-size="12" fill="#444">• Pivot deeper through a host you already own, not through the jump box.</text>
+  <text x="620" y="805" font-size="12" fill="#444">• Reset the target between runs with a snapshot revert.</text>
+  <text x="620" y="833" font-size="11" fill="#888" font-style="italic">Diagram is a concept reference only — see docs/04 (tunneling) &amp;</text>
+  <text x="620" y="848" font-size="11" fill="#888" font-style="italic">docs/05 (EternalBlue walkthrough) for the actual steps and commands.</text>
+</svg>
